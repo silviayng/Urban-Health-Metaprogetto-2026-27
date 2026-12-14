@@ -860,3 +860,26 @@ aside {
 .events .wrap h1 .ink {
   filter: none;
 }
+
+
+img.hand[alt="vedi?"]        { vertical-align: -0.1em; }
+img.hand[alt="vedi?"]        { margin-left: 0.15em; }
+img.hand[alt="vuoi?"]        { margin-left: 0.15em; }
+img.hand[alt="vuoi?"]        { vertical-align: -0.1em; }
+img.hand[alt="attività"]     { vertical-align: -0.20em; }
+img.hand[alt="attività"]     { margin-left: 0.1em; }
+img.hand[alt="urban health"] { margin-left: -0.05em; }
+
+/* Sezione finale nera con scritte bianche */
+.dark {
+  background: #111;
+  color: #fff;
+}
+.dark .btn {
+  background: #fff;
+  color: #111;
+}
+.dark .logo,
+.dark .ink {
+  filter: invert(1);
+}
