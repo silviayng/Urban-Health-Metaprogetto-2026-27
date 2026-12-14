@@ -29,7 +29,7 @@
           nell’elenco.
         </p>
         <div class="agenda">
-          <ol class="list">
+          <ol class="list" aria-label="Elenco attività">
             <li id="e12-14">
               <time datetime="2026-12-14"><b>14</b>DIC</time>
               <div>
@@ -71,66 +71,186 @@
               </div>
             </li>
           </ol>
+
           <aside aria-label="Calendario">
-            <div class="glass month">
-              <h3>Dicembre 2026</h3>
-              <div class="grid">
-                <span class="dow">Lu</span><span class="dow">Ma</span
-                ><span class="dow">Me</span><span class="dow">Gi</span
-                ><span class="dow">Ve</span><span class="dow">Sa</span
-                ><span class="dow">Do</span><span></span><span>1</span
-                ><span>2</span><span>3</span><span>4</span><span>5</span
-                ><span>6</span><span>7</span><span>8</span><span>9</span
-                ><span>10</span><span>11</span><span>12</span><span>13</span
-                ><a
-                  href="#e12-14"
-                  aria-label="14 Dicembre: SEED DROP: Munizioni verdi"
-                  >14</a
-                ><span>15</span><span>16</span><span>17</span><span>18</span
-                ><span>19</span
-                ><a
-                  href="#e12-20"
-                  aria-label="20 Dicembre: LAB: Rifugi in legno"
-                  >20</a
-                ><span>21</span><span>22</span><span>23</span><span>24</span
-                ><span>25</span><span>26</span><span>27</span><span>28</span
-                ><span>29</span><span>30</span><span>31</span><span></span
-                ><span></span><span></span>
+            <div class="glass cal-box">
+              <div class="cal-head">
+                <h3 id="cal-title">Dicembre 2026</h3>
+                <div class="cal-nav">
+                  <button
+                    type="button"
+                    class="cal-btn"
+                    id="prev-month"
+                    aria-label="Mese precedente"
+                    disabled
+                  >
+                    ‹
+                  </button>
+                  <button
+                    type="button"
+                    class="cal-btn"
+                    id="next-month"
+                    aria-label="Mese successivo"
+                  >
+                    ›
+                  </button>
+                </div>
               </div>
-            </div>
-            <div class="glass month">
-              <h3>Gennaio 2027</h3>
-              <div class="grid">
-                <span class="dow">Lu</span><span class="dow">Ma</span
-                ><span class="dow">Me</span><span class="dow">Gi</span
-                ><span class="dow">Ve</span><span class="dow">Sa</span
-                ><span class="dow">Do</span><span></span><span></span
-                ><span></span><span></span><span>1</span><span>2</span
-                ><span>3</span><span>4</span><span>5</span><span>6</span
-                ><span>7</span><span>8</span><span>9</span
-                ><a
-                  href="#e1-10"
-                  aria-label="10 Gennaio: Patch&amp;Grow: orto attivo"
-                  >10</a
-                ><span>11</span><span>12</span><span>13</span><span>14</span
-                ><span>15</span
-                ><a
-                  href="#e1-16"
-                  aria-label="16 Gennaio: Perimeter Mod: bordo verde"
-                  >16</a
-                ><span>17</span><span>18</span><span>19</span
-                ><a
-                  href="#e1-20"
-                  aria-label="20 Gennaio: Perimeter Mod: bordo verde"
-                  >20</a
-                ><span>21</span><span>22</span><span>23</span><span>24</span
-                ><span>25</span><span>26</span><span>27</span><span>28</span
-                ><span>29</span><span>30</span><span>31</span>
+
+              <div class="months">
+                <div class="month is-active" data-month="Dicembre 2026">
+                  <div class="grid">
+                    <span class="dow">Lu</span><span class="dow">Ma</span
+                    ><span class="dow">Me</span><span class="dow">Gi</span
+                    ><span class="dow">Ve</span><span class="dow">Sa</span
+                    ><span class="dow">Do</span><span></span><span>1</span
+                    ><span>2</span><span>3</span><span>4</span><span>5</span
+                    ><span>6</span><span>7</span><span>8</span><span>9</span
+                    ><span>10</span><span>11</span><span>12</span><span>13</span
+                    ><a
+                      href="#e12-14"
+                      aria-label="14 Dicembre: SEED DROP: Munizioni verdi"
+                      >14</a
+                    ><span>15</span><span>16</span><span>17</span><span>18</span
+                    ><span>19</span
+                    ><a
+                      href="#e12-20"
+                      aria-label="20 Dicembre: LAB: Rifugi in legno"
+                      >20</a
+                    ><span>21</span><span>22</span><span>23</span><span>24</span
+                    ><span>25</span><span>26</span><span>27</span><span>28</span
+                    ><span>29</span><span>30</span><span>31</span><span></span
+                    ><span></span><span></span>
+                  </div>
+                </div>
+
+                <div class="month" data-month="Gennaio 2027">
+                  <div class="grid">
+                    <span class="dow">Lu</span><span class="dow">Ma</span
+                    ><span class="dow">Me</span><span class="dow">Gi</span
+                    ><span class="dow">Ve</span><span class="dow">Sa</span
+                    ><span class="dow">Do</span><span></span><span></span
+                    ><span></span><span></span><span>1</span><span>2</span
+                    ><span>3</span><span>4</span><span>5</span><span>6</span
+                    ><span>7</span><span>8</span><span>9</span
+                    ><a
+                      href="#e1-10"
+                      aria-label="10 Gennaio: Patch&amp;Grow: orto attivo"
+                      >10</a
+                    ><span>11</span><span>12</span><span>13</span><span>14</span
+                    ><span>15</span
+                    ><a
+                      href="#e1-16"
+                      aria-label="16 Gennaio: Perimeter Mod: bordo verde"
+                      >16</a
+                    ><span>17</span><span>18</span><span>19</span
+                    ><a
+                      href="#e1-20"
+                      aria-label="20 Gennaio: LAB: Murales"
+                      >20</a
+                    ><span>21</span><span>22</span><span>23</span><span>24</span
+                    ><span>25</span><span>26</span><span>27</span><span>28</span
+                    ><span>29</span><span>30</span><span>31</span>
+                  </div>
+                </div>
               </div>
             </div>
           </aside>
         </div>
       </div>
     </main>
+
+    <script>
+      (function () {
+        const months = Array.from(document.querySelectorAll(".months .month"));
+        const titleEl = document.getElementById("cal-title");
+        const prevBtn = document.getElementById("prev-month");
+        const nextBtn = document.getElementById("next-month");
+        const listEl = document.querySelector(".list");
+        const items = Array.from(document.querySelectorAll(".list li[id]"));
+        const dayLinks = Array.from(document.querySelectorAll('.grid a[href^="#"]'));
+
+        let index = Math.max(
+          0,
+          months.findIndex((m) => m.classList.contains("is-active"))
+        );
+
+        function renderMonth(newIndex) {
+          index = Math.max(0, Math.min(months.length - 1, newIndex));
+          months.forEach((m, i) => {
+            m.classList.toggle("is-active", i === index);
+          });
+          if (titleEl && months[index]) {
+            titleEl.textContent = months[index].dataset.month || "";
+          }
+          if (prevBtn) prevBtn.disabled = index === 0;
+          if (nextBtn) nextBtn.disabled = index === months.length - 1;
+        }
+
+        function selectEvent(eventId, { scrollList = false, switchMonth = false } = {}) {
+          if (!eventId) return;
+
+          // 1. Evidenzia solo l'evento selezionato in nero
+          items.forEach((li) => {
+            li.classList.toggle("is-selected", li.id === eventId);
+          });
+
+          // 2. Cerchia di giallo il giorno corrispondente sul calendario
+          let matchedLink = null;
+          dayLinks.forEach((link) => {
+            const isMatch = link.getAttribute("href") === `#${eventId}`;
+            link.classList.toggle("is-active-day", isMatch);
+            if (isMatch) matchedLink = link;
+          });
+
+          // 3. Se richiesto, porta il calendario sul mese di quell'evento
+          if (switchMonth && matchedLink) {
+            const monthEl = matchedLink.closest(".month");
+            const mIdx = months.indexOf(monthEl);
+            if (mIdx !== -1) renderMonth(mIdx);
+          }
+
+          // 4. Se richiesto, scorre solo l'elenco interno
+          const targetItem = document.getElementById(eventId);
+          if (scrollList && targetItem && listEl) {
+            const itemTopRelative =
+              targetItem.getBoundingClientRect().top -
+              listEl.getBoundingClientRect().top +
+              listEl.scrollTop -
+              12;
+
+            listEl.scrollTo({
+              top: Math.max(0, itemTopRelative),
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "auto"
+                : "smooth",
+            });
+          }
+        }
+
+        prevBtn?.addEventListener("click", () => renderMonth(index - 1));
+        nextBtn?.addEventListener("click", () => renderMonth(index + 1));
+
+        // Clic su un giorno del calendario -> seleziona l'evento e scorre la lista
+        dayLinks.forEach((link) => {
+          link.addEventListener("click", (e) => {
+            const href = link.getAttribute("href") || "";
+            const targetId = href.startsWith("#") ? href.slice(1) : "";
+            if (!targetId) return;
+            e.preventDefault();
+            selectEvent(targetId, { scrollList: true, switchMonth: false });
+          });
+        });
+
+        // Clic su un evento della lista -> diventa nero e cerchia di giallo il giorno nel calendario
+        items.forEach((li) => {
+          li.addEventListener("click", () => {
+            selectEvent(li.id, { scrollList: false, switchMonth: true });
+          });
+        });
+
+       renderMonth(index);
+      })();
+    </script>
   </body>
 </html>

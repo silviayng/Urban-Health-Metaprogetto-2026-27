@@ -152,6 +152,17 @@ section {
   box-shadow: 0 5px 10px #0002;
   backdrop-filter: blur(14px);
 }
+
+#health .glass {
+  visibility: hidden;
+}
+
+/* Su telefono le colonne sono una sotto l'altra: elimino anche lo spazio vuoto */
+@media (max-width: 760px) {
+  #health .glass {
+    display: none;
+  }
+}
 .steps {
   list-style: none;
   padding: 0;
@@ -253,6 +264,199 @@ a:focus-visible {
   outline: 3px solid var(--fg);
   outline-offset: 3px;
 }
+
+/* Pagina eventi */
+.events {
+  min-height: 100vh;
+  padding: 110px 0 70px;
+  background: linear-gradient(var(--lime), var(--bg) 520px);
+}
+.events h1,
+.events .lead {
+  color: #111;
+}
+.events h1 .ink {
+  filter: none;
+}
+.agenda {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.list {
+  list-style: none;
+  padding: 4px;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+  max-height: 520px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.list li:first-child:not(.is-selected) {
+  background: var(--card);
+  color: var(--fg);
+}
+
+/* Eventi: solo l'elemento selezionato è nero, gli altri restano grigi */
+.list li {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 22px 26px;
+  border-radius: 34px;
+  background: var(--card);
+  color: var(--fg);
+  box-shadow: 0 4px 8px #0002;
+  scroll-margin-top: 12px;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.list li.is-selected {
+  background: #000;
+  color: #fff;
+  outline: none;
+}
+.list li:target {
+  outline: none;
+}
+
+/* Giorno programmato sul calendario */
+.grid a {
+  background: #000;
+  color: var(--lime);
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.grid a:hover {
+  background: var(--lime);
+  color: #000;
+}
+
+/* Giorno corrispondente all'evento selezionato: cerchiato di giallo */
+.grid a.is-active-day {
+  background: var(--lime);
+  color: #111;
+  box-shadow: 0 0 0 3px var(--acid), 0 0 0 6px rgba(229, 255, 87, 0.45);
+}
+
+.list time {
+  flex: none;
+  width: 60px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.1;
+}
+.list time b {
+  display: block;
+}
+aside {
+  position: sticky;
+  top: 90px;
+  display: grid;
+  gap: 16px;
+}
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.cal-head h3 {
+  margin: 0;
+}
+.cal-nav {
+  display: flex;
+  gap: 8px;
+}
+.cal-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--card);
+  color: var(--fg);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 5px #0002;
+}
+.cal-btn:hover:not(:disabled) {
+  background: #000;
+  color: var(--lime);
+}
+.cal-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.months .month {
+  display: none;
+}
+.months .month.is-active {
+  display: block;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.grid > * {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.grid .dow {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.6;
+}
+.grid a {
+  background: #000;
+  color: var(--lime);
+  font-weight: 800;
+  text-decoration: none;
+}
+.grid a:hover {
+  background: var(--lime);
+  color: #000;
+}
+@media (max-width: 760px) {
+  .agenda {
+    grid-template-columns: 1fr;
+  }
+  aside {
+    position: static;
+    order: -1;
+  }
+  .list {
+    max-height: 380px;
+  }
+  .list li {
+    gap: 16px;
+    padding: 18px;
+  }
+}
+
+
+
+
 @media (max-width: 760px) {
   .hero .wrap,
   .split,
