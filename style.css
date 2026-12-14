@@ -313,3 +313,167 @@ a:focus-visible {
     scroll-behavior: auto;
   }
 }
+
+/* Pagina progetto */
+nav {
+  max-width: calc(100% - 16px);
+  overflow-x: auto;
+}
+a {
+  color: inherit;
+}
+.btn {
+  color: #fff;
+}
+.intro {
+  padding-top: 30px;
+}
+.intro p {
+  font-size: 21px;
+  max-width: 34em;
+}
+.two .glass h3 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+.glass ul {
+  padding-left: 20px;
+}
+.glass p + p {
+  margin-top: 14px;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.links a {
+  background: var(--card);
+  color: var(--fg);
+  border-radius: 99px;
+  padding: 10px 20px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 3px 6px #0002;
+}
+.links a:first-child {
+  background: #000;
+  color: #fff;
+}
+.credit {
+  margin-top: 28px;
+}
+@media (max-width: 760px) {
+  nav {
+    gap: 0;
+  }
+  nav a {
+    padding: 9px 8px;
+    font-size: 12px;
+  }
+}
+
+/* Pagina eventi */
+.events {
+  min-height: 100vh;
+  padding: 110px 0 70px;
+  background: linear-gradient(var(--lime), var(--bg) 520px);
+}
+.events h1,
+.events .lead {
+  color: #111;
+}
+.events h1 .ink {
+  filter: none;
+}
+.agenda {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.list li {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 22px 26px;
+  border-radius: 34px;
+  background: var(--card);
+  box-shadow: 0 4px 8px #0002;
+  scroll-margin-top: 100px;
+}
+.list li:first-child {
+  background: #000;
+  color: #fff;
+}
+.list li:target {
+  outline: 4px solid var(--fg);
+  outline-offset: 3px;
+}
+.list time {
+  flex: none;
+  width: 60px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.1;
+}
+.list time b {
+  display: block;
+}
+aside {
+  position: sticky;
+  top: 90px;
+  display: grid;
+  gap: 16px;
+}
+.month h3 {
+  margin-bottom: 14px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+.grid > * {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.grid .dow {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.6;
+}
+.grid a {
+  background: #000;
+  color: var(--lime);
+  font-weight: 800;
+  text-decoration: none;
+}
+.grid a:hover {
+  background: var(--lime);
+  color: #000;
+}
+@media (max-width: 760px) {
+  .agenda {
+    grid-template-columns: 1fr;
+  }
+  aside {
+    position: static;
+    order: -1;
+  }
+  .list li {
+    gap: 16px;
+    padding: 18px;
+  }
+}
