@@ -189,14 +189,6 @@ section {
   place-items: center;
   font-size: 24px;
 }
-.steps li.on {
-  background: #000;
-  color: #fff;
-}
-.on b {
-  background: var(--lime);
-  color: #000;
-}
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -325,11 +317,10 @@ a:focus-visible {
   scroll-margin-top: 12px;
   cursor: pointer;
   outline: none;
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-}
-.list li:first-child:not(.is-selected) {
-  background: var(--card);
-  color: var(--fg);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .list li.is-selected {
   background: #000;
@@ -422,7 +413,10 @@ aside {
   color: var(--lime);
   font-weight: 800;
   text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .grid a:hover {
   background: var(--lime);
@@ -431,7 +425,9 @@ aside {
 .grid a.is-active-day {
   background: var(--lime);
   color: #111;
-  box-shadow: 0 0 0 3px var(--acid), 0 0 0 6px rgba(229, 255, 87, 0.45);
+  box-shadow:
+    0 0 0 3px var(--acid),
+    0 0 0 6px rgba(229, 255, 87, 0.45);
 }
 @media (max-width: 760px) {
   .events {
@@ -544,9 +540,6 @@ aside {
     padding: 18px;
   }
 }
-
-
-
 
 @media (max-width: 760px) {
   .hero .wrap,
@@ -704,10 +697,6 @@ a {
   box-shadow: 0 4px 8px #0002;
   scroll-margin-top: 100px;
 }
-.list li:first-child {
-  background: #000;
-  color: #fff;
-}
 .list li:target {
   outline: 4px solid var(--fg);
   outline-offset: 3px;
@@ -771,4 +760,103 @@ aside {
     gap: 16px;
     padding: 18px;
   }
+}
+
+/* ===== COLORI DEI RIQUADRI (passaggi e attività): cambiali qui ===== */
+:root {
+  --riquadro: var(--card); /* sfondo del riquadro, es. #f3f3f3 */
+  --riquadro-testo: var(--fg); /* testo del riquadro */
+  --numero: #222; /* cerchio con il numero */
+  --numero-testo: var(--lime); /* numero dentro il cerchio */
+}
+.steps li,
+.list li {
+  background: var(--riquadro);
+  color: var(--riquadro-testo);
+}
+.steps b {
+  background: var(--numero);
+  color: var(--numero-testo);
+}
+/* evento scelto cliccando nella pagina Eventi */
+.list li.is-selected {
+  background: #000;
+  color: #fff;
+}
+
+/* ===== MENU ===== */
+.menu {
+  display: flex;
+  gap: 4px;
+}
+.menu-btn {
+  display: none;
+}
+
+/* ===== TELEFONO: menu hamburger e margini più larghi ===== */
+@media (max-width: 760px) {
+  nav {
+    left: auto;
+    right: 20px;
+    transform: none;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .menu-btn {
+    display: grid;
+    place-content: center;
+    gap: 5px;
+    width: 52px;
+    height: 52px;
+    border: 0;
+    border-radius: 50%;
+    background: #111;
+    box-shadow: 0 5px 14px #0004;
+    cursor: pointer;
+  }
+  .menu-btn span {
+    width: 22px;
+    height: 3px;
+    border-radius: 3px;
+    background: #fff;
+  }
+  .menu {
+    display: none;
+    position: absolute;
+    top: 62px;
+    right: 0;
+    min-width: 200px;
+    flex-direction: column;
+    padding: 8px;
+    border-radius: 28px;
+    background: #e4e4e4;
+    box-shadow: 0 8px 24px #0004;
+  }
+  nav.open .menu {
+    display: flex;
+  }
+  nav .menu a {
+    padding: 14px 20px;
+    font-size: 17px;
+  }
+  .wrap {
+    padding: 0 32px;
+  }
+  section {
+    padding: 80px 0;
+  }
+  .events {
+    padding: 100px 0 56px;
+  }
+  .glass {
+    padding: 24px;
+  }
+}
+
+/* la scritta "attività" resta nera sul lime anche col tema scuro */
+.events .wrap h1 .ink {
+  filter: none;
 }

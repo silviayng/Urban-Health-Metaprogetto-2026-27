@@ -19,8 +19,19 @@
   </head>
   <body>
     <nav aria-label="Pagine">
-      <a href="index.html" class="on" aria-current="page">Urban</a
-      ><a href="eventi.html">Eventi</a><a href="progetto.html">Progetto</a>
+      <button
+        type="button"
+        class="menu-btn"
+        aria-expanded="false"
+        aria-controls="menu"
+        aria-label="Menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <div class="menu" id="menu">
+        <a href="index.html" class="on" aria-current="page">Urban</a
+        ><a href="eventi.html">Eventi</a><a href="progetto.html">Progetto</a>
+      </div>
     </nav>
     <header class="hero" id="top">
       <div class="wrap">
@@ -28,9 +39,9 @@
           <img class="logo" src="img/logo.webp" alt="URBAN" />
           <h1>Il tuo quartiere, come lo vuoi tu</h1>
           <p class="lead">
-            URBAN è l’app per chi vuole cambiare prospettiva: segni sulla mappa quello
-            che non va, proponi come migliorarlo e partecipi alle attività che
-            nascono dalle vostre idee.
+            URBAN è l’app per chi vuole cambiare prospettiva: segni sulla mappa
+            quello che non va, proponi come migliorarlo e partecipi alle
+            attività che nascono dalle vostre idee.
           </p>
           <a class="btn" href="eventi.html">Scopri gli eventi</a>
         </div>
@@ -60,11 +71,12 @@
               Leggono i suggerimenti e ci costruiscono sopra delle iniziative.
             </div>
           </li>
-          <li class="on">
+          <li>
             <b>3</b>
             <div>
               <h3>Partecipi</h3>
-              Trovi le attività nelle notifiche, ti iscrivi e partecipi attivamente al cambiamento.
+              Trovi le attività nelle notifiche, ti iscrivi e partecipi
+              attivamente al cambiamento.
             </div>
           </li>
         </ol>
@@ -83,7 +95,8 @@
             Cosa <img class="hand ink" src="img/vuoi.webp" alt="vuoi?" />
           </h2>
           <p>
-            Scrivi la tua proposta e invia la segnalazione. Ogni commento è utile!
+            Scrivi la tua proposta e invia la segnalazione. Ogni commento è
+            utile!
           </p>
         </div>
         <div class="phones">
@@ -118,10 +131,10 @@
             serve. Per esempio:
           </p>
           <ul class="steps" style="margin-top: 22px">
-            <li class="on">
+            <li>
               <div>
                 <h3>SEED DROP: Munizioni verdi</h3>
-                Bombe di semi autoctoni da costruire e piantare. 
+                Bombe di semi autoctoni da costruire e piantare.
               </div>
             </li>
             <li>
@@ -133,7 +146,8 @@
             <li>
               <div>
                 <h3>Patch&amp;Grow: orto attivo</h3>
-                Dai una mano concreata a coltivare gli ortaggi negli orti condivisi del quartiere.
+                Dai una mano concreata a coltivare gli ortaggi negli orti
+                condivisi del quartiere.
               </div>
             </li>
           </ul>
@@ -221,5 +235,6 @@
         </p>
       </div>
     </section>
+    <script src="script.js"></script>
   </body>
 </html>

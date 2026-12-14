@@ -15,9 +15,20 @@
   </head>
   <body>
     <nav aria-label="Pagine">
-      <a href="index.html">Urban</a
-      ><a href="eventi.html" class="on" aria-current="page">Eventi</a
-      ><a href="progetto.html">Progetto</a>
+      <button
+        type="button"
+        class="menu-btn"
+        aria-expanded="false"
+        aria-controls="menu"
+        aria-label="Menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <div class="menu" id="menu">
+        <a href="index.html">Urban</a
+        ><a href="eventi.html" class="on" aria-current="page">Eventi</a
+        ><a href="progetto.html">Progetto</a>
+      </div>
     </nav>
     <main class="events">
       <div class="wrap">
@@ -34,16 +45,16 @@
               <time datetime="2026-12-14"><b>14</b>DIC</time>
               <div>
                 <h3>SEED DROP: Munizioni verdi</h3>
-                Costruiamo bombe di semi autoctoni da piantare nelle aree sprovviste di verde
-                e colore.
+                Costruiamo bombe di semi autoctoni da piantare nelle aree
+                sprovviste di verde e colore.
               </div>
             </li>
             <li id="e12-20">
               <time datetime="2026-12-20"><b>20</b>DIC</time>
               <div>
                 <h3>LAB: Rifugi in legno</h3>
-                Laboratorio pratico di falegnameria dove costruiamo casette
-                per l’avifauna urbana.
+                Laboratorio pratico di falegnameria dove costruiamo casette per
+                l’avifauna urbana.
               </div>
             </li>
             <li id="e1-10">
@@ -58,16 +69,16 @@
               <time datetime="2027-01-16"><b>16</b>GEN</time>
               <div>
                 <h3>Perimeter Mod: bordo verde</h3>
-                Potenziamento i margini dei campetti e delle recinzioni con piante, siepi e micro-elementi
-                naturali.
+                Potenziamento i margini dei campetti e delle recinzioni con
+                piante, siepi e micro-elementi naturali.
               </div>
             </li>
             <li id="e1-20">
               <time datetime="2027-01-20"><b>20</b>GEN</time>
               <div>
                 <h3>LAB: Murales</h3>
-                Ridiamo identità visiva ai muri spenti e degradati. Con Visaule e grafiche di 
-                impatto ridiamo vita al quartiere.
+                Ridiamo identità visiva ai muri spenti e degradati. Con Visaule
+                e grafiche di impatto ridiamo vita al quartiere.
               </div>
             </li>
           </ol>
@@ -144,9 +155,7 @@
                       aria-label="16 Gennaio: Perimeter Mod: bordo verde"
                       >16</a
                     ><span>17</span><span>18</span><span>19</span
-                    ><a
-                      href="#e1-20"
-                      aria-label="20 Gennaio: LAB: Murales"
+                    ><a href="#e1-20" aria-label="20 Gennaio: LAB: Murales"
                       >20</a
                     ><span>21</span><span>22</span><span>23</span><span>24</span
                     ><span>25</span><span>26</span><span>27</span><span>28</span
@@ -168,11 +177,13 @@
         const nextBtn = document.getElementById("next-month");
         const listEl = document.querySelector(".list");
         const items = Array.from(document.querySelectorAll(".list li[id]"));
-        const dayLinks = Array.from(document.querySelectorAll('.grid a[href^="#"]'));
+        const dayLinks = Array.from(
+          document.querySelectorAll('.grid a[href^="#"]'),
+        );
 
         let index = Math.max(
           0,
-          months.findIndex((m) => m.classList.contains("is-active"))
+          months.findIndex((m) => m.classList.contains("is-active")),
         );
 
         function renderMonth(newIndex) {
@@ -199,13 +210,17 @@
 
           listEl.scrollTo({
             top: Math.max(0, desiredTop),
-            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+              .matches
               ? "auto"
               : "smooth",
           });
         }
 
-        function selectEvent(eventId, { scrollToItem = false, switchMonth = false } = {}) {
+        function selectEvent(
+          eventId,
+          { scrollToItem = false, switchMonth = false } = {},
+        ) {
           if (!eventId) return;
 
           items.forEach((li) => {
@@ -253,5 +268,6 @@
         renderMonth(index);
       })();
     </script>
+    <script src="script.js"></script>
   </body>
 </html>
