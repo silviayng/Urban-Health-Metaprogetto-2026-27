@@ -187,15 +187,31 @@
           if (nextBtn) nextBtn.disabled = index === months.length - 1;
         }
 
-        function selectEvent(eventId, { scrollList = false, switchMonth = false } = {}) {
+        function scrollItemIntoList(targetItem) {
+          if (!listEl || !targetItem) return;
+
+          const itemTop =
+            targetItem.getBoundingClientRect().top -
+            listEl.getBoundingClientRect().top +
+            listEl.scrollTop;
+
+          const desiredTop = itemTop - 8;
+
+          listEl.scrollTo({
+            top: Math.max(0, desiredTop),
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "auto"
+              : "smooth",
+          });
+        }
+
+        function selectEvent(eventId, { scrollToItem = false, switchMonth = false } = {}) {
           if (!eventId) return;
 
-          // 1. Evidenzia solo l'evento selezionato in nero
           items.forEach((li) => {
             li.classList.toggle("is-selected", li.id === eventId);
           });
 
-          // 2. Cerchia di giallo il giorno corrispondente sul calendario
           let matchedLink = null;
           dayLinks.forEach((link) => {
             const isMatch = link.getAttribute("href") === `#${eventId}`;
@@ -203,53 +219,38 @@
             if (isMatch) matchedLink = link;
           });
 
-          // 3. Se richiesto, porta il calendario sul mese di quell'evento
           if (switchMonth && matchedLink) {
             const monthEl = matchedLink.closest(".month");
             const mIdx = months.indexOf(monthEl);
             if (mIdx !== -1) renderMonth(mIdx);
           }
 
-          // 4. Se richiesto, scorre solo l'elenco interno
-          const targetItem = document.getElementById(eventId);
-          if (scrollList && targetItem && listEl) {
-            const itemTopRelative =
-              targetItem.getBoundingClientRect().top -
-              listEl.getBoundingClientRect().top +
-              listEl.scrollTop -
-              12;
-
-            listEl.scrollTo({
-              top: Math.max(0, itemTopRelative),
-              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-                ? "auto"
-                : "smooth",
-            });
+          if (scrollToItem) {
+            const targetItem = document.getElementById(eventId);
+            scrollItemIntoList(targetItem);
           }
         }
 
         prevBtn?.addEventListener("click", () => renderMonth(index - 1));
         nextBtn?.addEventListener("click", () => renderMonth(index + 1));
 
-        // Clic su un giorno del calendario -> seleziona l'evento e scorre la lista
         dayLinks.forEach((link) => {
           link.addEventListener("click", (e) => {
             const href = link.getAttribute("href") || "";
             const targetId = href.startsWith("#") ? href.slice(1) : "";
             if (!targetId) return;
             e.preventDefault();
-            selectEvent(targetId, { scrollList: true, switchMonth: false });
+            selectEvent(targetId, { scrollToItem: true, switchMonth: false });
           });
         });
 
-        // Clic su un evento della lista -> diventa nero e cerchia di giallo il giorno nel calendario
         items.forEach((li) => {
           li.addEventListener("click", () => {
-            selectEvent(li.id, { scrollList: false, switchMonth: true });
+            selectEvent(li.id, { scrollToItem: false, switchMonth: true });
           });
         });
 
-       renderMonth(index);
+        renderMonth(index);
       })();
     </script>
   </body>
